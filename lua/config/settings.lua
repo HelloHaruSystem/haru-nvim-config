@@ -52,13 +52,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(e)
     local opts = { buffer = e.buf }
     -- Jump to where a function/variable is defined
-    vim.keymap.set("n", "gd", function()
-      if vim.bo.filetype == "cs" then
-        require("omnisharp_extended").lsp_definition()
-      else
-        vim.lsp.buf.definition()
-      end
-    end, opts)
+    vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
 
     -- Find all places where this symbol is used
     vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)

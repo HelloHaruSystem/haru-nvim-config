@@ -18,7 +18,7 @@ return {
         "rust_analyzer", -- Rust
         "fsautocomplete", -- F#
         "jdtls", -- Java
-        "omnisharp", -- C#
+        "roslyn_ls", -- C#
         "elixirls", -- Elixir
         "ts_ls", -- Typescript
         "angularls", -- Angular
@@ -120,28 +120,12 @@ return {
       -- The Java plugin will handle this
       -- Because a per-project setup is needed
 
-      -- Disable lspconfig's default omnisharp to avoid conflicts
-      vim.g.lspconfig_omnisharp_disable = true
-
-      -- C# Language Server (omnisharp)
-      vim.lsp.config("omnisharp", {
-        cmd = {
-          "dotnet",
-          vim.fn.stdpath("data") .. "/mason/packages/omnisharp/libexec/OmniSharp.dll",
-          "--languageserver",
-        },
-        root_markers = { "*.csproj", "*.sln" },
-        settings = {
-          FormattingOptions = {
-            EnableEditorConfigSupport = true,
-          },
-          RoslynExtensionsOptions = {
-            EnableAnalyzersSupport = true,
-            EnableImportCompletion = true,
-            EnableDecompilationSupport = true,
-          },
-        },
-      })
+      -- C# Language Server (Roslyn, via nvim-lspconfig's built-in roslyn_ls)
+      -- Replaced OmniSharp: it hangs indefinitely (spamming
+      -- "before initialization was completed" and eventually corrupting its
+      -- own RPC stream) on projects targeting newer SDKs like net10.0, since
+      -- its bundled MSBuild resolution predates them.
+      vim.lsp.config("roslyn_ls", {})
 
       -- Elixir Language Server
       vim.lsp.config("elixirls", {})
